@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Usool Thalatha Lesson</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .row::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .column {
+      float: left;
+      padding: 10px;
+    }
+
+    .column.side {
+      width: 35%;
+      background-color: #f5f5f5;
+    }
+
+    .column.middle {
+      width: 65%;
+    }
+
+    .center {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    audio {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    @media screen and (max-width: 600px) {
+      .column.side, .column.middle {
+        width: 100%;
+        float: none;
+      }
+
+      audio {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="row">
+    <div class="column side">
+      <h2>Module Menu</h2>
+      <img src="https://1.bp.blogspot.com/OIPwlxwyEKzotAaVaSc3zZcQFrHessVbYBNSd2evO_3pgsXPqJtgxQfhRZ6rDk-AIsvoyJqErTNkNfc=s400" 
+           alt="Module Image" width="150" height="150" style="display: block; margin: 0 auto;" />
+      <p>
+        "This is a book we need to go through again and again" (Burbank). Therefore, for easy learning, memorizing and revision, 
+        <strong>Usool Thalatha</strong> is divided into small lessons about 10 minutes. All lessons include short audio. Additionally, 
+        to increase input, most of the lessons are transcribed so you can read along. Furthermore, there are short quizzes. 
+        That’s three sources of learning so you can acquire this obligatory knowledge.
+      </p>
+    </div>
+
+    <div class="column middle">
+      <h2>Introduction</h2>
+      <p style="text-indent: 16px;">
+        Brief introduction about Usool Thalatha, the text, and about the explanation. Also comments about the authors of each work.
+      </p>
+
+      <div class="center">
+        <audio controls id="myAudio">
+          <source src="https://usool.s3.us-east-2.amazonaws.com/Sharh_Usool_ath_thalatha_Intro.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+
+        <button onclick="settime()">Lesson One</button>
+        <div>Introduction (07:46)</div>
+      </div>
+
+      <script>
+        function settime() {
+          const audio = document.getElementById("myAudio");
+          audio.currentTime = 0;
+          audio.play();
+
+          const stopper = setInterval(() => {
+            if (audio.currentTime > 464) {
+              audio.pause();
+              clearInterval(stopper);
+            }
+          }, 500);
+        }
+      </script>
+    </div>
+  </div>
+
+</body>
+</html>
